@@ -50,7 +50,7 @@
 #define MPU_GYRO_LSB        65.5f     // ±500 °/s
 #define BATCH_MIN_S         5
 #define BATCH_MAX_S         30
-#define BATCH_DEFAULT_S     30
+#define BATCH_DEFAULT_S     5
 #define MPU_CAP             (MPU_RATE_HZ * BATCH_MAX_S)
 #define PPG_CAP             (PPG_RATE_HZ * BATCH_MAX_S + 300)
 #define BATCH_MAGIC         0xBA7C0001u
