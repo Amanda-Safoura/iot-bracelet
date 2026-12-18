@@ -36,13 +36,15 @@ struct Profile {
   uint32_t goalSteps;
   uint32_t goalKcal;
   uint16_t batchIntervalS;
+  char     patientName[32];
 };
 
 // ======================================================================
 //  Globales (une seule unité de compilation : le .ino)
 // ======================================================================
 Profile            gProfile = { DEFAULT_WEIGHT_KG, DEFAULT_HEIGHT_CM, 0,
-                                DEFAULT_GOAL_STEPS, DEFAULT_GOAL_KCAL, BATCH_DEFAULT_S };
+                                DEFAULT_GOAL_STEPS, DEFAULT_GOAL_KCAL, BATCH_DEFAULT_S, "" };
+volatile uint32_t  gPatientBannerUntilMs = 0;
 volatile bool      gProfileDirty = false;
 volatile uint16_t  gBatchTarget  = BATCH_DEFAULT_S * MPU_RATE_HZ;
 portMUX_TYPE       gProfMux = portMUX_INITIALIZER_UNLOCKED;

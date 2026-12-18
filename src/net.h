@@ -353,6 +353,13 @@ static void applyReply(const String& body) {
     p.batchIntervalS =
       d["settings"]["batch_interval_s"] | p.batchIntervalS;
 
+    const char* pname = d["patient_name"] | "";
+    if (pname[0] != '\0') {
+      strncpy(p.patientName, pname, sizeof(p.patientName) - 1);
+      p.patientName[sizeof(p.patientName) - 1] = '\0';
+      gPatientBannerUntilMs = millis() + 4000;
+    }
+
     // Les fréquences MPU et PPG restent fixes :
     // MPU = 50 Hz / PPG = 100 Hz.
 

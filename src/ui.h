@@ -62,6 +62,18 @@ void drawScreen() {
   display.clearDisplay();
   display.setTextColor(OLED_WHITE);
 
+  if (p.patientName[0] != '\0' && (long)(gPatientBannerUntilMs - millis()) > 0) {
+    display.setTextSize(1);
+    display.setCursor(0, 8);
+    display.print("PATIENT ATTRIBUE :");
+    display.drawFastHLine(0, 20, 128, OLED_WHITE);
+    display.setTextSize(2);
+    display.setCursor(0, 30);
+    display.print(p.patientName);
+    display.display();
+    return;
+  }
+
   display.setTextSize(2);
   display.setCursor(0, 0);
   snprintf(buf, sizeof(buf), "%02d:%02d:%02d", nowTm.tm_hour, nowTm.tm_min, nowTm.tm_sec);
@@ -117,6 +129,10 @@ void drawScreen() {
   if (batteryPct >= 0) {
     snprintf(buf, sizeof(buf), "%d%%", batteryPct);
     display.setCursor(74, 56);
+    display.print(buf);
+  } else if (p.patientName[0] != '\0') {
+    snprintf(buf, sizeof(buf), "%.8s", p.patientName);
+    display.setCursor(52, 56);
     display.print(buf);
   }
   drawBattery(104, 55, batteryPct);
