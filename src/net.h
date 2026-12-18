@@ -382,6 +382,21 @@ static void applyReply(const String& body) {
 
     Serial.println("[BATCH][ATTENTION] Aucun ACK valide dans la réponse");
   }
+
+  // --------------------------------------------------
+  // Vibration / Alerte à distance ("vibrate": true)
+  // --------------------------------------------------
+
+  if (d["vibrate"] | false) {
+
+    const char* pattern = d["vibrate_pattern"] | "manual";
+
+    Serial.printf("[VIBRATE] Ordre reçu du serveur (%s)\n", pattern);
+
+#if USE_CHIME
+    startChime(strcmp(pattern, "alert") == 0 ? 3 : 2);
+#endif
+  }
 }
 
 
