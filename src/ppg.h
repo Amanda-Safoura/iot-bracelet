@@ -24,8 +24,8 @@ bool     spo2Ok = false;
 
 bool hrInit() {
   if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) return false;
-  // LED 0x1F, moyenne 4, mode 2 (rouge+IR), 400 Hz brut -> 100 échantillons/s, impulsion 411 µs, 4096 nA
-  particleSensor.setup(0x1F, 4, 2, 400, 411, 4096);
+  // LED 0x5F (~19 mA, haute luminosité pour le poignet), moyenne 4, mode 2 (rouge+IR), 400 Hz brut -> 100 échantillons/s, impulsion 411 µs, plage ADC 8192
+  particleSensor.setup(0x5F, 4, 2, 400, 411, 8192);
   return true;
 }
 

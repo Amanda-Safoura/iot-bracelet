@@ -70,5 +70,5 @@ const uint8_t  STEPS_TO_VALIDATE = 5;
 #define STEPS_RESET_DAILY 1      // 1 = remise à zéro à minuit
 
 // ---------------- Pouls ----------------
-const long     FINGER_IR_MIN  = 30000;
+const long     FINGER_IR_MIN  = 20000;
 const uint32_t BPM_TIMEOUT_MS = 5000;
