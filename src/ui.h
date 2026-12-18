@@ -77,6 +77,12 @@ void drawScreen() {
   snprintf(buf, sizeof(buf), "%s %02d/%02d/%04d", JOURS[nowTm.tm_wday],
            nowTm.tm_mday, nowTm.tm_mon + 1, nowTm.tm_year + 1900);
   display.print(buf);
+  if (mpuOk_ui()) {
+    float tempC = mpuReadTemp();
+    snprintf(buf, sizeof(buf), "%.1fC", tempC);
+    display.setCursor(92, 18);
+    display.print(buf);
+  }
 
   bool beating = (millis() - beatFlashMs) < 150 && fingerOn;
   drawHeart(0, 30, beating);

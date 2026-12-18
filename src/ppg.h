@@ -35,7 +35,7 @@ static void resetHr() {
 }
 
 static void updateSpo2() {
-  if (settle < 400) { spo2Ok = false; return; }          // 4 s de stabilisation
+  if (settle < 200) { spo2Ok = false; return; }          // 2 s de stabilisation
   float acR = sqrtf(sqR), acI = sqrtf(sqI);
   if (dcR < 1 || dcI < 1 || acR < 1 || acI < 30) { spo2Ok = false; return; }
   float R = (acR / dcR) / (acI / dcI);
